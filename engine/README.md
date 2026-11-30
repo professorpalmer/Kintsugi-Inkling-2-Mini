@@ -98,7 +98,7 @@ built from its exact archive, so you can rebuild it and compare.
 |---|---|---|---|
 | `a20cc419b` | v1.0 (Windows and Linux) | `Kintsugi-Inkling-2-Mini-v1.0-engine-src-a20cc419b.tar.gz` (40,078,993 bytes) | `d0d934f5c8f6763477f4d8612000e6770e27b6260b426aa876460725319c6663` |
 | `a20cc419b` | v1.0.1 (Windows and Linux; the same archive, more GPU code) | `Kintsugi-Inkling-2-Mini-v1.0.1-engine-src-a20cc419b.tar.gz` (40,078,993 bytes) | `d0d934f5c8f6763477f4d8612000e6770e27b6260b426aa876460725319c6663` |
-| `de9d7a669` | v1.0.2 (Windows) | `Kintsugi-Inkling-2-Mini-v1.0.2-engine-src-de9d7a669.tar.gz` (40,087,814 bytes) | `90354e0e66a430d0e841a79e69a822684f652149cedc0ac68ea7b06f2f42e529` |
+| `de9d7a669` | v1.0.2 (Windows and Linux) | `Kintsugi-Inkling-2-Mini-v1.0.2-engine-src-de9d7a669.tar.gz` (40,087,814 bytes) | `90354e0e66a430d0e841a79e69a822684f652149cedc0ac68ea7b06f2f42e529` |
 
 ## Build
 

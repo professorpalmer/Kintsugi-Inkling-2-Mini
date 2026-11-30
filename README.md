@@ -30,7 +30,7 @@ Contributor: Elhussein Ahmed ([@emourad](https://github.com/emourad)), the Linux
 - **A repetition guard** for agent loops (on by default; `LLAMA_ARG_REPEAT_GUARD=0` turns it off): when the model
   repeats nearly the same tool call, the server adds one short note to that request. At two stuck points it broke the
   loop in 6 and 7 of 10 tries, against 0 of 10 without it.
-- **Code in tool-call blocks (v1.0.2, Windows)**: when an app sends no tools, the model sometimes puts its code in a
+- **Code in tool-call blocks (v1.0.2)**: when an app sends no tools, the model sometimes puts its code in a
   tool-call block after one sentence. The server now shows that code as a fenced code block (it did not show the block
   before); answers with no such block do not change. On 417 AppWorld first replies: GATE_FC_A -> GATE_FC_B with no
   code block. `INKLING_STRAY_CALLS=0` turns it off ([bundle guide](bundle/README.md)).

@@ -35,7 +35,7 @@ Thinking Machines' Inkling 2 Mini in our own 2-3 bit file, made to run on one 12
   global attention passes at 4 bits (q4_0): up to 250k tokens in VRAM on a free card, the rest in system RAM: 262,144
   tokens on 12 GB. It also has a repetition guard for agent loops (on by default: at two stuck points it broke the
   loop in 6 and 7 of 10 tries, against 0 of 10 without it) and an opt-in two-slot mode (`INKLING_SLOTS=2`: one shared
-  window, fewer cells in VRAM, saved chats off, not bit-equal to one slot). From v1.0.2 (Windows), code that the model
+  window, fewer cells in VRAM, saved chats off, not bit-equal to one slot). From v1.0.2, code that the model
   writes in a tool-call block on a request with no tools goes to the answer as a fenced code block (on 417 AppWorld
   first replies: GATE_FC_A -> GATE_FC_B with no code block; answers with no such block do not change).
 - **The bundles** (Windows and Linux, with the engine, launcher and saved-chat layer) are on
