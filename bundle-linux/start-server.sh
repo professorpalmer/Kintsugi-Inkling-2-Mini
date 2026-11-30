@@ -36,6 +36,9 @@
 #   INKLING_CEILING_MIB   the card's usable limit in MiB (default: read from the driver, see below)
 #   INKLING_TEST_DRIVER   replaces the driver version that nvidia-smi gives (tests)
 #   INKLING_TEST_CC       replaces the compute capability that nvidia-smi gives (tests; v1.0.1 card check)
+#   LLAMA_SERVER          the llama-server program to run (default bin/llama-server of this folder). The libraries in
+#                         bin/ load first (LD_LIBRARY_PATH), so it must be a build of this bundle's engine: another
+#                         llama.cpp build runs on mixed libraries or aborts. ./stop.sh stops it too.
 set -u
 # the bundle folder, resolved (readlink -f): the same path whether the script, the folder or a parent is reached
 # through a symlink, so start-server.sh and stop.sh always agree on the layer and engine paths
