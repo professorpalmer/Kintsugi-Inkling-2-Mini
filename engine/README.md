@@ -73,7 +73,9 @@ parser: with the switch off the parser gives the content that the v1.0.1 server 
 replies); the 733 replies with no tool-call block are byte-identical with the switch on and off; the 447 changed
 replies all hold a tool-call block. On this model file's 417 captured replies, the replies with no code block fell from
 62 to 3, and the code of the changed replies ran with no error in 54 of 59 (in a fresh AppWorld world of each task).
-On the RTX 4070 (GPU gate): GATE_FC_A -> GATE_FC_B of 417; normal replies GATE_FC_SAME.
+On the RTX 4070 (GPU gate, the same 417 tasks sampled with v1.0.1 and v1.0.2): replies with no code block 64 -> 11 of
+417 (5 of them in both: cut at the 1,024-token limit); the 358 replies with no tool-call block byte-identical, all 417
+with the same reasoning; the rescued code ran with no error in 50 of 53.
 
 **Downsides.** It rescues the output; it does not cure the habit. The cleaner client fix is to declare one code tool
 and run its calls. Not every rescued call runs. We do not claim more solved tasks: in our earlier full-task tests of

@@ -156,8 +156,8 @@ only the sentence and found no code. From v1.0.2 the server puts that block in t
   that send tools, or the streamed text before the block. In a stream, the block comes as the last part of the answer.
 - It is on by default. To turn it off, set `$env:INKLING_STRAY_CALLS = '0'` before the start.
 - Measured on an RTX 4070 (this model file, the first replies of 417 AppWorld agent tasks, no tools sent): answers with
-  no code block GATE_FC_A of 417 before, GATE_FC_B after. The code of the changed answers ran with no error in
-  GATE_FC_RUN.
+  no code block 64 of 417 before, 11 after (5 of them in both: answers cut at the 1,024-token limit). The code of
+  the changed answers ran with no error in 50 of 53.
 
 Limits:
 

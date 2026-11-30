@@ -32,7 +32,7 @@ Contributor: Elhussein Ahmed ([@emourad](https://github.com/emourad)), the Linux
   loop in 6 and 7 of 10 tries, against 0 of 10 without it.
 - **Code in tool-call blocks (v1.0.2)**: when an app sends no tools, the model sometimes puts its code in a
   tool-call block after one sentence. The server now shows that code as a fenced code block (it did not show the block
-  before); answers with no such block do not change. On 417 AppWorld first replies: GATE_FC_A -> GATE_FC_B with no
+  before); answers with no such block do not change. On 417 AppWorld first replies: 64 -> 11 with no
   code block. `INKLING_STRAY_CALLS=0` turns it off ([bundle guide](bundle/README.md)).
 - **Two slots (opt-in)**: `INKLING_SLOTS=2` serves two requests at the same time in one shared window (fewer cells in
   VRAM, saved chats off, not bit-equal to one slot, not faster for one user; see the
