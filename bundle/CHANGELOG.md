@@ -30,8 +30,8 @@ page](https://github.com/professorpalmer/Kintsugi-Inkling-2-Mini/releases) also 
 - The Linux engine is built from the same source with the v1.0.1 toolchain (Ubuntu 22.04, GCC 11.4, CUDA 12.8) and
   the same card list. The Linux launcher is the v1.0.1 file: the launcher change of PR #2 on the main branch
   (`LLAMA_SERVER`) is not in this bundle; it gets its own check in a later version.
-- Windows: `Kintsugi-Inkling-2-Mini-v1.0.2-win-x64.zip`, sha256 `SHA_WIN_ZIP`.
-- Linux: `Kintsugi-Inkling-2-Mini-v1.0.2-linux-x86_64.tar.gz`, sha256 `SHA_LINUX_TAR`.
+- Windows: `Kintsugi-Inkling-2-Mini-v1.0.2-win-x64.zip`, sha256 `c4096a6a51dbd58a409c31659d541ca3a7701434988f4e04fc7eda5b219193eb`.
+- Linux: `Kintsugi-Inkling-2-Mini-v1.0.2-linux-x86_64.tar.gz`, sha256 `e6a89707338eaa5e80361e718deda5d76d0268ba5e4b0ab6fb4a8abafb85bf2a`.
 
 ## v1.0.1 (2026-11-23)
 
