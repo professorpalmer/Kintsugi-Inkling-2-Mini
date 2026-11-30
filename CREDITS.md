@@ -111,6 +111,23 @@ Speed work on Inkling 2 Mini:
 - **Magnitude (magnitudedev)**: mixed K / V cache types on the tensor-core path. (Credited for the idea; that option is
   not in this build.)
 
+## Code in tool-call blocks (v1.0.2)
+
+The v1.0.2 server shows code that the model writes in a tool-call block on a request with no tools (engine README,
+"Tool-call blocks on requests with no tools"). The rules come from work on another engine, where they were first made
+and measured:
+
+- **Mia's AI Lab**: the Inkling 2 Mini recipe for the DGX Spark on TensorFold
+  ([MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold](https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold)).
+  The rules were built and proven first on this recipe.
+- **TensorFold (Ash Hart and the TensorFold contributors)** and **Jürgen Schmied (jschmied)**: the engine of that
+  recipe and its Inkling 2 Mini CUDA support (TensorFold PR #4441).
+- **ajensenwaud**: the Inkling 2 reply and tool parser of that recipe (TensorFold PR #4124), whose reading of the
+  reply blocks our rule follows.
+- **The vLLM authors**: the Inkling parser's state table, which both readings use.
+
+Our code is our own C++ in the llama.cpp chat parser; it copies no code from TensorFold.
+
 ## Runtime pieces
 
 - **NVIDIA**: the CUDA runtime and cuBLAS libraries in `bin` (NVIDIA CUDA EULA; not covered by our licences).
@@ -135,6 +152,7 @@ code-copy and harness tests.
 Cary Palmer ([professorpalmer](https://github.com/professorpalmer)): the reference forward pass, the Hessian capture
 for the looped experts, the expert fits and the bit map, the port of Inkling 2 Mini to our engine, the trellis experts
 in the engine, the quantized and tiered K/V cache for its global attention, the repetition guard, the two-slot mode
-(the sequence check in the banded attention), the launcher, the saved-chat layer, and the measurements.
+(the sequence check in the banded attention), the launcher, the saved-chat layer, the reading of tool-call blocks on
+requests with no tools (v1.0.2), and the measurements.
 
 No person or company above endorses or sponsors this project.

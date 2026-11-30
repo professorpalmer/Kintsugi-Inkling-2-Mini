@@ -11,6 +11,28 @@ page](https://github.com/professorpalmer/Kintsugi-Inkling-2-Mini/releases) also 
 - RTX 20 (Turing) cards.
 - The portable code path (other cards with compute capability 9.0 or newer, for example B200 or GB10).
 
+## v1.0.2 (2026-11-30)
+
+- **Code that the model writes as a tool call is now in the answer.** When a chat request sends no tools, Inkling 2
+  Mini sometimes writes one sentence and then puts its code in a tool-call block, not in a code block. Up to v1.0.1
+  the server did not show that block, so the app got only the sentence. Now the server shows the code as a fenced
+  ```python or ```bash block; a call with no code is shown as text under one note line. See the README, "Code in
+  tool-call blocks".
+- Measured on the RTX 4070 with this model file, the bundle's agent settings and the first replies of 417 AppWorld
+  tasks (no tools sent): first replies with no code block 64 of 417 with v1.0.1, 11 with v1.0.2. The
+  rescued code ran with no error in 50 of 53. Answers with no tool-call block did not change (358 of 358
+  byte-identical; all 417 with the same reasoning).
+- Nothing else changes: the same model file, the same launcher, the same GPU source code. Requests that send tools read as
+  before. `INKLING_STRAY_CALLS=0` gives the v1.0.1 behaviour.
+- Engine: commit `de9d7a669`, build 10946 (v1.0.1 + this change). Engine source:
+  `Kintsugi-Inkling-2-Mini-v1.0.2-engine-src-de9d7a669.tar.gz` (40,087,814 bytes, sha256
+  `90354e0e66a430d0e841a79e69a822684f652149cedc0ac68ea7b06f2f42e529`).
+- The Linux engine is built from the same source with the v1.0.1 toolchain (Ubuntu 22.04, GCC 11.4, CUDA 12.8) and
+  the same card list. The Linux launcher is the v1.0.1 file: the launcher change of PR #2 on the main branch
+  (`LLAMA_SERVER`) is not in this bundle; it gets its own check in a later version.
+- Windows: `Kintsugi-Inkling-2-Mini-v1.0.2-win-x64.zip`, sha256 `c4096a6a51dbd58a409c31659d541ca3a7701434988f4e04fc7eda5b219193eb`.
+- Linux: `Kintsugi-Inkling-2-Mini-v1.0.2-linux-x86_64.tar.gz`, sha256 `e6a89707338eaa5e80361e718deda5d76d0268ba5e4b0ab6fb4a8abafb85bf2a`.
+
 ## v1.0.1 (2026-11-23)
 
 - New cards: RTX 50 (Blackwell, compute capability 12.0) and H100 / H200 (Hopper, 9.0). The engine is the same source

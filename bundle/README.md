@@ -140,6 +140,34 @@ harness. Each time, the server log in `logs\` gets one WARN line that starts wit
   not stop every loop.
 - After the guard acts, the next request reads about 4,000 tokens of the prompt again, one time.
 
+## Code in tool-call blocks
+
+You ask the model for a code block and your app sends no tools. Inkling 2 Mini often writes one sentence and then puts
+its code in a tool-call block, not in a code block. Up to v1.0.1 the server did not show that block: your app got
+only the sentence and found no code. From v1.0.2 the server puts that block in the answer:
+
+- Code becomes a fenced block, ```python or ```bash. A single call such as `f(x)` becomes `print(f(x))`, because the
+  model writes it as a line for an interactive Python session.
+- A call with no code becomes its text under one note line:
+  `(tool call NAME not run: this request declares no tools)`.
+- A block that already holds a fenced block, or text that is not code, is shown as the model wrote it.
+- The server log gets one WARN line for each answer that it changes. The line starts with `inkling2:`.
+- The server does not change the tokens that the model makes. It does not change answers with no such block, requests
+  that send tools, or the streamed text before the block. In a stream, the block comes as the last part of the answer.
+- It is on by default. To turn it off, set `$env:INKLING_STRAY_CALLS = '0'` before the start.
+- Measured on an RTX 4070 (this model file, the first replies of 417 AppWorld agent tasks, no tools sent): answers with
+  no code block 64 of 417 before, 11 after (5 of them in both: answers cut at the 1,024-token limit). The code of
+  the changed answers ran with no error in 50 of 53.
+
+Limits:
+
+- It does not stop the habit. The model still writes the tool-call block. If your app can, send one code tool (for
+  example `python` with one `code` argument) and run its calls.
+- Not all of this code runs (see the numbers above), and a call with no code is not run.
+- We do not claim more solved tasks. In our earlier tests of this kind with full agent tasks (40 AppWorld tasks), the
+  turns with no code fell, but the number of solved tasks did not change by a significant amount.
+- An app that read only the sentence before now gets more text: the code block or the note line.
+
 ## Two slots (opt-in)
 
 By default the server answers one request at a time. To run two requests at the same time (for example two agent

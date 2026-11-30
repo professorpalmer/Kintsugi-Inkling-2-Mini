@@ -20,6 +20,8 @@ adds:
 - **Saved chats**: slot saves in the background, and delta saves (each save holds only the new part).
 - **A spill guard**: a log line when the server's GPU memory goes past the card's usable limit.
 - **A repetition guard** for agent loops (on by default for Inkling 2 Mini): see below.
+- **Tool-call blocks on requests with no tools (v1.0.2)**: code that the model writes in a tool-call block goes to the
+  answer as a code block: see below.
 - **Two slots (opt-in)**: Inkling 2 Mini can run with `-np 2 --kv-unified` (two requests at the same time, one shared
   window). The bundle launchers turn it on with `INKLING_SLOTS=2`. See "Known limits".
 
@@ -42,25 +44,71 @@ covers the chat, Anthropic messages and Responses endpoints.
 - After the guard acts, the next request reads about 4,000 tokens of the prompt again, one time.
 - `--help` also names a second rule (8 or more calls to one tool); the server does not use that rule in this release.
 
+## Tool-call blocks on requests with no tools
+
+**What.** On a chat request that sends no tools, Inkling 2 Mini sometimes ends its text block after one sentence and
+writes its action as a tool-call block: a `<|message_model|>` header with no content tag that holds the code, or a
+named call `<|message_model|>NAME<|content_invoke_tool_json|>{"name": ..., "args": {...}}`. The Inkling chat parser
+has no rule for such a block when no tools are declared, so up to v1.0.1 it stopped there: the client got the sentence
+and nothing after it. A client that runs fenced code blocks found no code.
+
+**How.** From v1.0.2 the final read of such a reply reads on from where the parser stopped (`common/chat.cpp`,
+`common_chat_inkling_stray`):
+
+- Code becomes a fenced block: ```python, or ```bash for a shell call that does not hold Python. The code is the one
+  code argument of the call (`code`, `python`, `script`, `source`, `command`, `cmd`, or the only argument of a code
+  tool). A single call `f(x)` from a header becomes `print(f(x))` (the model writes it as a REPL line).
+- A call with no code becomes its JSON under one note line: `(tool call NAME not run: this request declares no tools)`.
+- A block that already holds a fenced block, or a header that does not read as code, is kept as text.
+- The server writes one WARN line for each reply that it changes: `inkling2: a reply on a request with no tools wrote
+  N tool-call block(s); ...`.
+- Not changed: the tokens of the model (generation, sampling and the GPU code are not touched), requests that declare
+  tools (with any `tool_choice`), replies with no such block, and every streamed (partial) read. A stream gets the block
+  as its last content delta. Thinking blocks after the stop are not added to the reasoning, and the read ends at a
+  special token of another role (for example `<|message_user|>`), so no Inkling tag goes to the content.
+- On by default. `INKLING_STRAY_CALLS=0` in the server's environment gives the v1.0.1 behaviour.
+
+**Measured.** CPU replay of 1,185 captured raw first replies of AppWorld agent tasks (no tools sent) through this
+parser: with the switch off the parser gives the content that the v1.0.1 server returned (834 of 834 recorded
+replies); the 733 replies with no tool-call block are byte-identical with the switch on and off; the 447 changed
+replies all hold a tool-call block. On this model file's 417 captured replies, the replies with no code block fell from
+62 to 3, and the code of the changed replies ran with no error in 54 of 59 (in a fresh AppWorld world of each task).
+On the RTX 4070 (GPU gate, the same 417 tasks sampled with v1.0.1 and v1.0.2): replies with no code block 64 -> 11 of
+417 (5 of them in both: cut at the 1,024-token limit); the 358 replies with no tool-call block byte-identical, all 417
+with the same reasoning; the rescued code ran with no error in 50 of 53.
+
+**Downsides.** It rescues the output; it does not cure the habit. The cleaner client fix is to declare one code tool
+and run its calls. Not every rescued call runs. We do not claim more solved tasks: in our earlier full-task tests of
+this kind (40 AppWorld tasks) the dead turns fell but the pass count did not change by a significant amount. A client
+that read the old reply now gets more text in its place. A call with no code is shown, not run.
+
+The rules were first made and measured on another engine: patch 0050 of Mia's AI Lab's Inkling 2 Mini recipe for
+TensorFold. Our state machine is a C++ port of TensorFold's Inkling 2 reply parser (by ajensenwaud, Apache-2.0; see
+[CREDITS.md](../CREDITS.md) and `licenses/LICENSE-tensorfold`).
+
 ## Source
 
 The source of each release build is a release asset. Licence: MIT, the same as llama.cpp (`LICENSE` in the tar).
 
-The engine source archive is the same tree as Kintsugi-27B's engine (its README names that project); this release
-builds it at commit `a20cc419b` (build 10944) with the Inkling port and the pinned web UI. Both release engines (Windows and Linux)
-are built from this exact archive, so you can rebuild it and compare.
+The engine source archive is the same tree as Kintsugi-27B's engine (its README names that project); v1.0 and v1.0.1
+build it at commit `a20cc419b` (build 10944) with the Inkling port and the pinned web UI, and v1.0.2 at commit
+`de9d7a669` (build 10946: `a20cc419b` + the tool-call block reading, 5 files: `common/chat.cpp`, `common/chat.h`,
+`tools/server/server-common.cpp`, `tools/server/server-schema.cpp`, `tests/test-chat.cpp`). Each release engine is
+built from its exact archive, so you can rebuild it and compare.
 
 | Engine | Bundles | Source asset | sha256 |
 |---|---|---|---|
 | `a20cc419b` | v1.0 (Windows and Linux) | `Kintsugi-Inkling-2-Mini-v1.0-engine-src-a20cc419b.tar.gz` (40,078,993 bytes) | `d0d934f5c8f6763477f4d8612000e6770e27b6260b426aa876460725319c6663` |
 | `a20cc419b` | v1.0.1 (Windows and Linux; the same archive, more GPU code) | `Kintsugi-Inkling-2-Mini-v1.0.1-engine-src-a20cc419b.tar.gz` (40,078,993 bytes) | `d0d934f5c8f6763477f4d8612000e6770e27b6260b426aa876460725319c6663` |
+| `de9d7a669` | v1.0.2 (Windows and Linux) | `Kintsugi-Inkling-2-Mini-v1.0.2-engine-src-de9d7a669.tar.gz` (40,087,814 bytes) | `90354e0e66a430d0e841a79e69a822684f652149cedc0ac68ea7b06f2f42e529` |
 
 ## Build
 
 The release builds leave out the Mirai S kernels that are also in this source (`GGML_CUDA_MIRAI=OFF`) and build the web
 UI from the `tools/ui/dist` folder of the source archive (no download). The configure lines of the v1.0 engines
-are below. The v1.0.1 engines use the same lines with `-DCMAKE_CUDA_ARCHITECTURES="75-real;86-real;89-real;90;120-real"`
-(CMake turns `120-real` into `120a-real`; the plain `90` gives the H100 / H200 code and the portable compute_90 PTX):
+are below. The v1.0.1 and v1.0.2 engines use the same lines with `-DCMAKE_CUDA_ARCHITECTURES="75-real;86-real;89-real;90;120-real"`
+(CMake turns `120-real` into `120a-real`; the plain `90` gives the H100 / H200 code and the portable compute_90 PTX);
+v1.0.2 also uses `-DLLAMA_BUILD_COMMIT=de9d7a669 -DLLAMA_BUILD_NUMBER=10946`:
 
 Windows (MSVC 19.44, CUDA 13):
 
