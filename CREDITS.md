@@ -89,7 +89,7 @@ Speed work on Inkling 2 Mini:
 - **sudoingX**: the batch-invariant mode (`GGML_CUDA_BATCH_INVARIANT`) and the planar activation layout; our identity
   checks depend on it.
 - **Ajay9o9 (AjHomelab), llama.cpp-escha**: the Escha op for ggml (CPU and CUDA) and the tensor-core prefill in our
-  engine base (MIT), with his authorship kept.
+  engine base (MIT), with their authorship kept.
 - **turboderp (exllamav3)**: the EXL3 trellis CUDA kernels in our engine base (MIT).
 - **spiritbuun, buun-llama-cpp**: the ggml port of the exllamav3 kernels that showed the GEMV split without a
   cooperative launch (MIT).
