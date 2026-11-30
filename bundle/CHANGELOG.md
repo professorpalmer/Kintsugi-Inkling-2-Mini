@@ -11,6 +11,24 @@ page](https://github.com/professorpalmer/Kintsugi-Inkling-2-Mini/releases) also 
 - RTX 20 (Turing) cards.
 - The portable code path (other cards with compute capability 9.0 or newer, for example B200 or GB10).
 
+## v1.0.2 (RELEASE_DATE)
+
+- **Code that the model writes as a tool call is now in the answer.** When a chat request sends no tools, Inkling 2
+  Mini sometimes writes one sentence and then puts its code in a tool-call block, not in a code block. Up to v1.0.1
+  the server did not show that block, so the app got only the sentence. Now the server shows the code as a fenced
+  ```python or ```bash block; a call with no code is shown as text under one note line. See the README, "Code in
+  tool-call blocks".
+- Measured on the RTX 4070 with this model file, the bundle's agent settings and the first replies of 417 AppWorld
+  tasks (no tools sent): first replies with no code block GATE_FC_A of 417 with v1.0.1, GATE_FC_B with v1.0.2. The
+  rescued code ran with no error in GATE_FC_RUN. Answers with no tool-call block did not change (GATE_FC_SAME).
+- Nothing else changes: the same model file, the same launcher, the same GPU code. Requests that send tools read as
+  before. `INKLING_STRAY_CALLS=0` gives the v1.0.1 behaviour.
+- Engine: commit `de9d7a669`, build 10946 (v1.0.1 + this change). Engine source:
+  `Kintsugi-Inkling-2-Mini-v1.0.2-engine-src-de9d7a669.tar.gz` (40,087,814 bytes, sha256
+  `90354e0e66a430d0e841a79e69a822684f652149cedc0ac68ea7b06f2f42e529`).
+- Windows only in this version: `Kintsugi-Inkling-2-Mini-v1.0.2-win-x64.zip`, sha256 `SHA_WIN_ZIP`. On Linux, use
+  v1.0.1 (it does not have this change).
+
 ## v1.0.1 (2026-11-23)
 
 - New cards: RTX 50 (Blackwell, compute capability 12.0) and H100 / H200 (Hopper, 9.0). The engine is the same source

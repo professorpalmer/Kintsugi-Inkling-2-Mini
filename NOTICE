@@ -1,4 +1,4 @@
-Kintsugi for Inkling 2 Mini v1.0.1 for Windows - notices
+Kintsugi for Inkling 2 Mini v1.0.2 for Windows - notices
 
 Our files in this bundle (start-server.ps1, stop.ps1, the layer in layer\, README.md, CREDITS.md, HARNESSES.md,
 CHANGELOG.md and the other text files) are licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -33,10 +33,16 @@ Third-party software in this bundle:
    - cpp-httplib (Yuji Hirose, MIT), nlohmann/json (Niels Lohmann, MIT), and the hash and other vendored components of
      llama.cpp under their own licences: licenses\vendor\.
    - the built-in web chat page (llama.cpp tools/ui) and the npm code in it: licenses\web-ui-THIRD-PARTY.txt.
+   - TensorFold (https://github.com/ashhart/TensorFold), Apache License, Version 2.0: Copyright 2026 TensorFold
+     contributors. The reading of Inkling 2 tool-call blocks on requests with no tools (common/chat.cpp,
+     common_chat_inkling_stray) is our C++ port, with changes, of the reply state table of TensorFold's Inkling 2
+     parser (by ajensenwaud, TensorFold PR #4124) and of the rules of patch 0050 of Mia's AI Lab's Inkling 2 Mini
+     recipe for TensorFold. Full text: licenses\LICENSE-tensorfold.
    The fork's changes (the Escha / EXL3 trellis op for the experts, the tiered K/V cache, the quantized K/V in the
-   banded kernel, background and delta saves, the repetition guard, the two-slot mode and the other serving changes)
-   are under the same MIT License. The Escha op for ggml comes from Ajay9o9's llama.cpp-escha (MIT). The engine source
-   of this build is a release asset (Kintsugi-Inkling-2-Mini-v1.0.1-engine-src-a20cc419b.tar.gz).
+   banded kernel, background and delta saves, the repetition guard, the two-slot mode, the reading of tool-call blocks
+   on requests with no tools and the other serving changes) are under the same MIT License, except the ported state
+   table above, which keeps its Apache-2.0 notice. The Escha op for ggml comes from Ajay9o9's llama.cpp-escha (MIT).
+   The engine source of this build is a release asset (Kintsugi-Inkling-2-Mini-v1.0.2-engine-src-de9d7a669.tar.gz).
 
 2. NVIDIA CUDA runtime DLLs in bin\ (cudart64_13.dll, cublas64_13.dll, cublasLt64_13.dll, nvJitLink_130_0.dll,
    nvvm64_40_0.dll) are NVIDIA's binaries, redistributed unmodified under the NVIDIA CUDA Toolkit End User License
