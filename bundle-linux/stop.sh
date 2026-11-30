@@ -44,6 +44,19 @@ for d in /proc/[0-9]*; do
   kill -9 "$p" 2> /dev/null
   n=$((n + 1))
 done
+# a server started with LLAMA_SERVER (another program file, so not found above): the pid in logs/server-<port>.pid,
+# if that process is still alive and was started by start-server.sh (its command line has --kv-vram-cells; this check
+# keeps a reused pid of another program safe)
+for pf in "$ROOT"/logs/server-*.pid; do
+  [ -f "$pf" ] || continue
+  p="$(tr -dc '0-9' < "$pf")"
+  [ -n "$p" ] && kill -0 "$p" 2> /dev/null || continue
+  tr '\0' ' ' < "/proc/$p/cmdline" 2> /dev/null | grep -q -- '--kv-vram-cells' || continue
+  kill "$p" 2> /dev/null
+  for i in $(seq 1 30); do kill -0 "$p" 2> /dev/null || break; sleep 0.5; done
+  kill -9 "$p" 2> /dev/null
+  n=$((n + 1))
+done
 for lp in ${layers[@]+"${layers[@]}"}; do kill -9 "$lp" 2> /dev/null && n=$((n + 1)); done
 rm -f "$ROOT"/logs/server-*.pid "$ROOT"/logs/layer-*.pid
 echo "stopped $n"
